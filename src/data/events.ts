@@ -70,4 +70,6 @@ export const events: CtfEvent[] = [
   { name: 'SpookyCTF 2026', date: '2026-11-06', place: 102, points: 3719, rating: 12.863 },
   { name: 'h4ckc0n 2026', date: '2026-11-14', place: 110, points: 3400, rating: 11.061 },
   { name: 'GlacierCTF 2026', date: '2026-11-20', place: 73, points: 1150, rating: 40.378 },
+  { name: 'RedReaper CTF', date: '2026-11-27', place: 287, points: 310, rating: 1.118 },
+  { name: 'L3m0n CTF 2026 (Quals)', date: '2026-11-28', place: 71, points: 6540, rating: 12.235 },
 ];

@@ -1,6 +1,6 @@
 export const teamStats = {
-  globalRank: 60,
-  countryRank: 6,
+  globalRank: 63,
+  countryRank: 7,
   ratingPoints: 490.246,
-  eventsPlayed: 63,
+  eventsPlayed: 65,
 };
