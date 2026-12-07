@@ -22,6 +22,14 @@ def parse_existing_events(path):
     pattern = re.compile(r"\{\s*name:\s*'([^']*)',\s*date:\s*'([^']*)',\s*place:\s*(\d+),\s*points:\s*([\d.]+),\s*rating:\s*([\d.]+)\s*\}")
     return {m[0]: {'name': m[0], 'date': m[1], 'place': int(m[2]), 'points': float(m[3]), 'rating': float(m[4])} for m in pattern.findall(content)}
 
+def clean_cell(cell):
+    """Strip HTML tags and surrounding whitespace from a table cell."""
+    return re.sub(r'<[^>]+>', '', cell).strip()
+
+def parse_float_cell(cell):
+    """Parse a float from a table cell, stripping any asterisk markers."""
+    return float(clean_cell(cell).replace('*', '').strip())
+
 def main():
     d = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(d) if os.path.basename(d) == 'updates' else d
@@ -37,12 +45,12 @@ def main():
     for tr in rows:
         cols = re.findall(r'<td[^>]*>(.*?)</td>', tr, re.DOTALL)
         if len(cols) >= 5:
-            place = int(re.sub(r'<[^>]+>', '', cols[1]).strip())
+            place = int(clean_cell(cols[1]))
             eid_m = re.search(r'/event/(\d+)', cols[2])
             eid = int(eid_m.group(1)) if eid_m else None
-            name = html_module.unescape(re.sub(r'<[^>]+>', '', cols[2]).strip()).replace("'", "")
-            pts = float(re.sub(r'<[^>]+>', '', cols[3]).strip())
-            rtg = float(re.sub(r'<[^>]+>', '', cols[4]).strip())
+            name = html_module.unescape(clean_cell(cols[2])).replace("'", "")
+            pts = parse_float_cell(cols[3])
+            rtg = parse_float_cell(cols[4])
 
             date = existing.get(name, {}).get('date')
             if not date and eid:
