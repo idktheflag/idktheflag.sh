@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const heading = 'idkthephish';
+const subheading = 'Advised by Professor Erza Rosser and representing Langley High School for Temple University\'s Social Engineering Competition 2027.';
+const youtubeId = 'sLB2o0ix3kU';
+
+interface PlaceholderMember {
+  name: string;
+  bio: string;
+  avatar?: string;
+}
+
+const members: PlaceholderMember[] = [
+  {
+    name: 'Xiang Xing / Qu1ck5h0t',
+    bio: 'Having faced pressing social issues across my experiences in MUN and volunteering around the world, I like reading and learning about the people and things behind them. It intrigues me how people subvert the physical, social and digital constructs around us, and I’m interested in how adversarial thinking can be used for good.',
+    avatar: '/sec2027pfps/player1.webp',
+  },
+  {
+    name: 'Aneesh Mishra / Blxxzrd',
+    bio: 'Hey I\’m Aneesh, a Double Bassist, Security Researcher, and Science Olympiad captain! I strive to be a better leader, and I hope the skills gained through SEC will allow me to meet my goal.',
+    avatar: '/sec2027pfps/player2.webp',
+  },
+  {
+    name: 'Mateo Rosser Castro / Pomitly',
+    bio: 'Hi, I\'m Mateo, a pole vaulter and triathlon runner. Outside of athletics, I love robotics, chemistry, and cybersecurity.  By partaking this competition, I look forward to learning about the risks that threat actors pose to the communities I care about.',
+    avatar: '/sec2027pfps/player3.webp',
+  },
+  {
+    name: 'Russell Chambliss / Blank',
+    bio: 'Hi my name is Russell and I\'m in a lot of leadership.  I’m a statewide officer in the junior classical league, I lead an 80 person scout troop and I also am co-founder and vice president of a scholar bowl team. I decided to  I felt that learning social engineering will help me become better leader as I can better recognize toxic manipulation and prevent it',
+    avatar: '/sec2027pfps/player4.webp',
+  },
+];
+---
+
+<Base title={heading} description={subheading}>
+  <section class="page-head">
+    <div class="container">
+      <h1 class="page-head__title">{heading}</h1>
+      <p class="lead">{subheading}</p>
+    </div>
+  </section>
+
+  <section class="sec-section">
+    <div class="container">
+      <SectionHeading title="Our 2027 Team" />
+      <div class="grid grid-2 roster">
+        {
+          members.map((m) => (
+            <article class="member">
+              <div class="member__top">
+                <span class="member__avatar" aria-hidden={!m.avatar}>
+                  {m.avatar ? (
+                    <img src={m.avatar} alt={`${m.name} avatar`} width="56" height="56" loading="lazy" />
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <circle cx="12" cy="8.5" r="3.5" />
+                      <path d="M5 19.5c.8-3.3 3.5-5 7-5s6.2 1.7 7 5" stroke-linecap="round" />
+                    </svg>
+                  )}
+                </span>
+                <div class="member__id">
+                  <h3 class="member__handle">{m.name}</h3>
+                </div>
+              </div>
+              <p class="member__bio">{m.bio}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-section">
+    <div class="container">
+      <SectionHeading title="Team Video" />
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+            title={`${heading} YouTube video`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(40px, 6vw, 68px) 8px;
+  }
+  .page-head__title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+  .sec-section {
+    padding-block: clamp(20px, 3vw, 32px);
+  }
+  .sec-section :global(.section-title) {
+    margin-top: 0;
+  }
+  .roster {
+    margin-top: 20px;
+  }
+  .member {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+  }
+  .member__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .member__avatar {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--crimson);
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+  }
+  .member__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .member__avatar svg {
+    width: 26px;
+    height: 26px;
+  }
+  .member__handle {
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+  .member__bio {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    flex: 1;
+  }
+  .video-card {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-1);
+    border: 1px solid var(--border-soft);
+  }
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
