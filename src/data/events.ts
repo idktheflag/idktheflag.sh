@@ -72,4 +72,8 @@ export const events: CtfEvent[] = [
   { name: 'GlacierCTF 2026', date: '2026-11-20', place: 73, points: 1150, rating: 40.378 },
   { name: 'RedReaper CTF', date: '2026-11-27', place: 287, points: 310, rating: 1.118 },
   { name: 'L3m0n CTF 2026 (Quals)', date: '2026-11-28', place: 71, points: 6540, rating: 12.235 },
+  { name: 'TUCTF 2026', date: '2026-12-04', place: 235, points: 520, rating: 0 },
+  { name: 'x3CTF 2026', date: '2026-12-04', place: 26, points: 1357, rating: 0 },
+  { name: 'Human vs Machine 01', date: '2026-12-05', place: 31, points: 25950, rating: 0 },
+  { name: 'bi0sCTF 2026', date: '2026-12-05', place: 39, points: 2410, rating: 81.549 },
 ];
