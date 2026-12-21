@@ -77,4 +77,5 @@ export const events: CtfEvent[] = [
   { name: 'Human vs Machine 01', date: '2026-12-05', place: 31, points: 25950, rating: 20.441 },
   { name: 'bi0sCTF 2026', date: '2026-12-05', place: 39, points: 2410, rating: 81.549 },
   { name: 'niteCTF 2026', date: '2026-12-11', place: 38, points: 2745, rating: 40.691 },
+  { name: 'BackdoorCTF 2026', date: '2026-12-19', place: 104, points: 7339, rating: 49.261 },
 ];
